@@ -4,15 +4,22 @@
 % =====================================================================
 
 % ---------- Sec. 3 (métodos), configuração do Operon (R2-Q2.9) ----------
+% Reescrito à mão com a curva da opção 3 (fig_curva_geracoes.png desta pasta; dados/curva_geracoes_cholesky.csv).
+% O tempo de treino (dobra a cada dobra de gerações) vem do piloto da opção 2 (opcao2_100ger/dados/curva_geracoes.csv).
 \paragraph{Number of generations.}
 In pyoperon a run stops when either the maximum number of generations or the budget of objective-function evaluations
 (\texttt{max\_evaluations}, default $10^6$) is reached. Because every individual is refined by Levenberg--Marquardt local
 optimization, which consumes evaluations, the default budget ends a run after only 6--12 generations. We therefore raised the budget
-to $10^9$, so that the number of generations is the effective stopping criterion, and chose it from a validation curve
-(Fig.~\ref{fig:generations}): we trained all fourteen estimators of the mean/standard-deviation/covariance set with 25, 50, 100 and 200 generations and computed the out-of-sample $R^2$ on
-the LHS cells of the validation set. The mean validation $R^2$ rises from 0.495 (25 generations) to 0.503 (50) and 0.529 (100),
-and does not increase further at 200 generations (0.529; individual changes between $-0.035$ and $+0.023$), while the
-training time roughly doubles with each doubling of the number of generations. We therefore adopt 100 generations for all estimators, including the ten Cholesky-factor estimators.
+to $10^9$, so that the number of generations is the effective stopping criterion (all runs below reached the requested number of
+generations), and chose it from a validation curve (Fig.~\ref{fig:generations}): we trained the four mean estimators and the ten
+Cholesky-factor estimators with 25, 50, 100 and 200 generations and computed the out-of-sample $R^2$ on the LHS cells of the
+validation set. One estimator, $L_{\mathrm{H}\beta,[\mathrm{O\,III}]}$, has no predictive power at any number of generations
+($R^2_{\rm val}=0.13$, $-0.19$, $0.01$ and $-0.55$) and is left out of the averages; the reason is discussed below
+(\emph{Interpretation of the Cholesky factor}). For the remaining thirteen estimators the mean validation $R^2$ rises from 0.575
+(25 generations) to 0.595 (50) and 0.603 (100), and does not improve at 200 generations (0.599): for the nine Cholesky-factor
+estimators the mean change from 100 to 200 generations is $-0.006$, with gains of at most $+0.015$ in three estimators and losses of
+up to $-0.033$ in six, while the training $R^2$ keeps increasing. The training time roughly doubles with each doubling of the number
+of generations. We therefore adopt 100 generations for all estimators.
 
 % ---------- Sec. 3 (métodos), covariância (R1-10, R2-Q3.6) ----------
 \paragraph{Positive-definite covariance parameterization.}
@@ -24,6 +31,28 @@ $L_{ij}(\mathbf{X})$ ($i>j$) for the six off-diagonal terms, with the same confi
 estimators therefore yields a symmetric positive-definite $\Sigma(\mathbf{X})$, so no eigenvalue regularization is needed
 (0\% of the matrices in the validation set require correction, compared with 59.1\% in the unconstrained parameterization),
 and implied correlations are bounded by construction, $|\rho_{ij}|\le 1$.
+
+% ---------- Sec. 3 ou 4, interpretabilidade do fator de Cholesky (R1-10, R2-Q3.6; antecipa crítica) ----------
+% Fonte: dados/interpretabilidade_cholesky.py (.csv/.json). Inserido à mão: não regenerar com G-AnaliseEnxuta.py sem recolocar.
+\paragraph{Interpretation of the Cholesky factor.}
+The elements of $L$ keep a statistical meaning. With the lines ordered as ([N\,\textsc{ii}], H$\alpha$, [O\,\textsc{iii}], H$\beta$),
+$L_{ii}$ is the standard deviation of line $i$ conditional on the preceding lines, and
+$L_{ij}=\mathrm{Cov}(i,j\mid 1,\dots,j-1)/\sigma(j\mid 1,\dots,j-1)$ is a partial covariance.
+Since $\log EW(\mathrm{H}\alpha)$ and $\log EW([\mathrm{N\,II}])$ are strongly correlated within a cell (median $\rho=0.84$),
+H$\alpha$ conditional on [N\,\textsc{ii}] essentially traces the [N\,\textsc{ii}]/H$\alpha$ ratio (median correlation 0.93), so
+$L_{[\mathrm{O\,III}],\mathrm{H}\alpha}$ measures how [O\,\textsc{iii}] co-varies with the horizontal BPT coordinate inside a cell:
+across cells, the partial correlation $\rho([\mathrm{O\,III}],\mathrm{H}\alpha\mid[\mathrm{N\,II}])$ and the correlation between
+[O\,\textsc{iii}] and $\log([\mathrm{N\,II}]/\mathrm{H}\alpha)$ have a Spearman coefficient of $-0.93$. This element therefore encodes
+the local orientation of the BPT sequence. In the lowest stellar-mass tertile of the cells, [O\,\textsc{iii}] anti-correlates with
+[N\,\textsc{ii}]/H$\alpha$ (median $\rho=-0.50$), as along the star-forming branch, whereas in the highest tertile the correlation
+becomes positive ($+0.24$), as expected towards the composite and AGN regions; stellar mass is the input most correlated with this
+element (Spearman $-0.62$). It is also the best-determined element: 97\% of its between-cell variance is signal rather than sampling
+noise of the $k=100$ galaxies per cell (Fisher-$z$ estimate), and its estimator has the highest validation $R^2$ of the ten (0.76).
+At the other end, $L_{\mathrm{H}\beta,[\mathrm{O\,III}]}$ describes the part of H$\beta$ left after conditioning on [N\,\textsc{ii}],
+H$\alpha$ and [O\,\textsc{iii}], only 7\% of its variance, because H$\beta$ follows H$\alpha$ closely (partial $\rho=0.88$). Only
+56\% of its between-cell variance is signal, which explains why its estimator has no predictive power ($R^2_{\rm val}\approx0$).
+Its impact on $\Sigma$ is small: it accounts for 0.4\% of $\mathrm{Var}(\mathrm{H}\beta)$ and about 9\% of
+$\mathrm{Cov}(\mathrm{H}\beta,[\mathrm{O\,III}])$ (medians over cells).
 
 % ---------- Sec. 3.6 (métodos), estatísticas (R2-Q2.6, R2-Q3.1, R2-Q8.1) ----------
 \paragraph{Two-sample statistics in the BPT plane.}
