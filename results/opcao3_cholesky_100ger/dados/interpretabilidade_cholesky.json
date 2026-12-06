@@ -1,0 +1,23 @@
+{
+  "correlacoes_brutas_medianas": {
+    "corr(Ha, [NII])": 0.8423686197599694,
+    "corr([OIII], [NII])": 0.4459576385768394,
+    "corr([OIII], Ha)": 0.5179245013967135,
+    "corr(Hb, [NII])": 0.7829247526884606,
+    "corr(Hb, Ha)": 0.9572093042012259,
+    "corr(Hb, [OIII])": 0.5552676766697568
+  },
+  "extra": {
+    "corr([NII], Ha) mediana": 0.8423686197599694,
+    "corr(Ha | [NII], log Ha/[NII]) mediana": 0.9338784590642615,
+    "corr([OIII], log [NII]/Ha) mediana": -0.08026243217661343,
+    "Spearman entre células: rho([OIII],Ha|[NII]) vs corr([OIII], log [NII]/Ha)": -0.9342303100575775,
+    "corr(Hb, Ha | [NII]) mediana": 0.8780076399902963,
+    "fração de Var(Hb) não explicada por [NII], Ha, [OIII] (mediana)": 0.0738288012576603,
+    "L_Hb,[OIII]^2 / Var(Hb) (mediana)": 0.004126643391479234,
+    "|L_Hb,[OIII] L_[OIII],[OIII]| / |Cov(Hb,[OIII])| (mediana)": 0.0916092539655087,
+    "corr([OIII], log [NII]/Ha) mediana, tercil de massa baixa": -0.4990849264383966,
+    "corr([OIII], log [NII]/Ha) mediana, tercil de massa media": -0.07774696347045448,
+    "corr([OIII], log [NII]/Ha) mediana, tercil de massa alta": 0.238860132199902
+  }
+}

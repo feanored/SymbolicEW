@@ -47,12 +47,12 @@ def estilo(ax, xs):
 
 
 a1.plot(med.index, med.r2_treino, "-o", color=COR_TR, lw=2, ms=9, mec="white", mew=1.5, label="Training")
-a1.plot(med.index, med.r2_val, "--s", color=COR_VAL, lw=2, ms=9, mec="white", mew=1.5, label="Validation (LHS cells)")
+a1.plot(med.index, med.r2_val, "--s", color=COR_VAL, lw=2, ms=9, mec="white", mew=1.5, label="Validation")
 for g in med.index:
     a1.annotate(f"{med.loc[g, 'r2_val']:.3f}", (g, med.loc[g, "r2_val"]), xytext=(0, 10), textcoords="offset points",
                 ha="center", fontsize=10, color=TXT)
 estilo(a1, list(med.index))
-a1.set_ylabel(r"Mean $R^2$ over the 14 estimators")
+a1.set_ylabel(r"Mean $R^2$ over the 14 estimators (LHS cells)")
 a1.set_title(r"(a) Mean $R^2$ of the 14 estimators", fontsize=13, color=TXT)
 a1.legend(loc="center right", bbox_to_anchor=(1.0, 0.45), fontsize=11, frameon=False)
 if melhor200 is not None:

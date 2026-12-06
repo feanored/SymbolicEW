@@ -26,8 +26,13 @@ Permutações (rejeições de H0 a 5% em 10 realizações): energia 3/10 (n=250)
 | [OIII] | 0.0449 | 12.50 |
 | Hβ | 0.0173 | 3.86 |
 
+## Curva de gerações (fig_curva_geracoes.png)
+
+R² médio de validação dos 13 estimadores: 0.575 (25), 0.595 (50), **0.603 (100)**, 0.599 (200). Com 200 gerações o treino sobe, mas a validação não melhora (cai em 6 dos 9 estimadores de Cholesky). 100 gerações continua sendo a escolha. O estimador L_Hβ,[OIII] ficou fora da figura e das médias por não ter poder preditivo (R² de validação 0.13 / -0.19 / 0.01 / -0.55); isso está dito no rodapé da figura.
+
 ## Arquivos
 
 - `PARAGRAFOS_ARTIGO.md` + `referencias_novas.bib`: para colar no artigo.
 - `fig_bpt_kde_diff_mediana.png` (Fig. 3), `fig_modelo_vs_nulo.png` (Fig. 5), `fig_marginais_mediana.png`, `fig_bpt_cores_azmass_mediana.png`: realização mediana.
+- `fig_curva_geracoes.png`: escolha do número de gerações (25/50/100/200).
 - `operon/`: modelos treinados. `dados/`: configuração, dados brutos e logs.
