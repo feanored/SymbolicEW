@@ -1,0 +1,33 @@
+{
+  "nome": "Opção 3 (Cholesky + 100 gerações)",
+  "descricao": "4 médias (iguais à opção 2) + 10 estimadores do fator de Cholesky (log L_ii e L_ij), 100 gerações, max_evaluations = 1e9, momentos das células com ddof = 1. Σ = L Lᵀ sempre positiva definida, sem regularização.",
+  "tipo": "cholesky",
+  "modelos": "operon",
+  "n_realizacoes": 200,
+  "seed_base": 20260000,
+  "n_jobs": 6,
+  "ks2d_nmax": 2000,
+  "kl_bins": 100,
+  "kl_xlim": [
+    -2,
+    1
+  ],
+  "kl_ylim": [
+    -1.5,
+    1.4
+  ],
+  "energia_nmax": 1000,
+  "wass_nmax": 250,
+  "marg_bins": 100,
+  "perm_realizacoes": 10,
+  "perm_n": 199,
+  "perm_energia_ns": [
+    250,
+    500,
+    1000
+  ],
+  "perm_wass_ns": [
+    250
+  ],
+  "geracoes": 100
+}

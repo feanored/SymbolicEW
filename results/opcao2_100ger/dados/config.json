@@ -1,0 +1,33 @@
+{
+  "nome": "Opção 2 (100 gerações, max_evaluations = 1e9)",
+  "descricao": "14 estimadores retreinados com generations = 100 e max_evaluations = 1e9 no LHS de hoje (train_lhc_hoje.parquet). Σ montada a partir de 4 σ + 6 cov e regularizada por autovalores.",
+  "tipo": "cov",
+  "modelos": "operon",
+  "n_realizacoes": 200,
+  "seed_base": 20260000,
+  "n_jobs": 6,
+  "ks2d_nmax": 2000,
+  "kl_bins": 100,
+  "kl_xlim": [
+    -2,
+    1
+  ],
+  "kl_ylim": [
+    -1.5,
+    1.4
+  ],
+  "energia_nmax": 1000,
+  "wass_nmax": 250,
+  "marg_bins": 100,
+  "perm_realizacoes": 10,
+  "perm_n": 199,
+  "perm_energia_ns": [
+    250,
+    500,
+    1000
+  ],
+  "perm_wass_ns": [
+    250
+  ],
+  "geracoes": 100
+}

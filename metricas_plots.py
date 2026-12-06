@@ -29,7 +29,7 @@ warnings.filterwarnings("ignore")
 
 # Modelos de regressão simbólica utilizados
 # https://astroautomata.com/PySR/v1.5.9/api.html
-# pip install pysr==1.5.9
+# pip install pysr==1.5.10
 # pip install pyoperon==0.6.1
 
 # --------------------------------------------------------------------------------------------------

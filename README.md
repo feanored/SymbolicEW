@@ -2,7 +2,7 @@
 
 > **Regressão Simbólica aplicada às Larguras Equivalentes de Linhas de Emissão de Galáxias**
 
-[![Python 3.13](https://img.shields.io/badge/Python-3.13-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![Python 3.14](https://img.shields.io/badge/Python-3.14-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter)](https://jupyter.org/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](./Dockerfile)
@@ -24,7 +24,7 @@ O projeto realiza um benchmark rigoroso entre quatro abordagens:
 | Algoritmo | Biblioteca | Papel no estudo |
 |---|---|---|
 | **Operon** | `pyoperon==0.6.1` | SR com seleção por BIC e fronteira de Pareto (R² × complexidade) |
-| **PySR** | `pysr==1.5.9` | SR via programação genética com backend Julia |
+| **PySR** | `pysr==1.5.10` | SR via programação genética com backend Julia |
 | **RandomForest** | `scikit-learn` | Baseline não-simbólico para referência de desempenho |
 
 ---
@@ -61,7 +61,7 @@ SymbolicEW/
 
 ### Via Docker (recomendado)
 
-O ambiente completo é encapsulado em uma imagem Miniconda com Python 3.13 e todas as dependências instaladas.
+O ambiente completo é encapsulado em uma imagem Miniconda com Python 3.14 e todas as dependências instaladas.
 ```bash
 docker build -t symbolicew .
 docker run -it --rm -p 8888:8888 -v $(pwd):/workspace symbolicew
@@ -119,7 +119,7 @@ Os modelos ativos são controlados dentro do script em `run_comparison(pysr="tra
 ## 📦 Dependências Principais
 ```
 pyoperon==0.6.1
-pysr==1.5.9
+pysr==1.5.10
 numpy
 pandas
 matplotlib

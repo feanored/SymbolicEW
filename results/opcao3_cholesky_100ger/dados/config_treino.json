@@ -1,0 +1,20 @@
+{
+  "operon": {
+    "random_state": 4321,
+    "population_size": 2000,
+    "generations": 100,
+    "max_evaluations": 1000000000,
+    "allowed_symbols": "add,sub,mul,aq,constant,variable,pow,exp,tanh",
+    "max_length": 25,
+    "max_depth": 100,
+    "optimizer_iterations": 1000,
+    "model_selection_criterion": "bayesian_information_criterion",
+    "objectives": [
+      "r2",
+      "length"
+    ],
+    "n_threads": 12
+  },
+  "medias": "copiadas de results/opcao2_100ger/operon",
+  "parametrizacao": "log(L_ii) e L_ij (i>j), Σ = L Lᵀ, momentos com ddof=1"
+}

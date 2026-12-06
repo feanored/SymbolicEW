@@ -1,0 +1,17 @@
+{
+  "pct_matrizes_regularizadas": 59.05261484660627,
+  "pct_rho_implicito_maior_que_1": {
+    "nii_6584_ew|halpha_ew": 9.031950405340963,
+    "nii_6584_ew|oiii_5007_ew": 0.019074868860276584,
+    "nii_6584_ew|hbeta_ew": 4.606580829756796,
+    "halpha_ew|oiii_5007_ew": 5.194722619615323,
+    "halpha_ew|hbeta_ew": 41.22397075186775,
+    "oiii_5007_ew|hbeta_ew": 6.027658559847401
+  },
+  "pct_sigma_negativo": {
+    "nii_6584_ew": 0.0,
+    "halpha_ew": 0.0,
+    "oiii_5007_ew": 0.0,
+    "hbeta_ew": 0.2734064536639644
+  }
+}
