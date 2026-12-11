@@ -1,0 +1,165 @@
+{
+  "n_celulas": 2000,
+  "k": [
+    50,
+    100,
+    200
+  ],
+  "bootstrap_B": 200,
+  "seed_lhs": 42,
+  "conferencia_max_dif_cholesky": 1.7889463244102899e-09,
+  "conferencia_max_dif_medias": 1.5543122344752192e-15,
+  "razao_mediana_var_residuos_sobre_bruta": {
+    "nii_6584_ew": 0.844708088498742,
+    "halpha_ew": 0.7536330866942448,
+    "oiii_5007_ew": 0.9204504689121239,
+    "hbeta_ew": 0.7868612489647624
+  },
+  "sobreposicao": {
+    "galaxias_em_ao_menos_uma_celula_pct": 58.22029587554576,
+    "celulas_por_galaxia_usada_media": 3.6404011722091774,
+    "celulas_por_galaxia_usada_max": 43
+  },
+  "tabela": {
+    "nii_6584_ew_all_mean": {
+      "fracao_ruido_k100": 0.0119,
+      "teto_R2": 0.9881,
+      "R2_k50": 0.8632,
+      "R2_k100": 0.8766,
+      "R2_k200": 0.8789,
+      "corr_k50_k100": 0.9936,
+      "corr_k200_k100": 0.9961,
+      "R2_residuos": NaN
+    },
+    "halpha_ew_all_mean": {
+      "fracao_ruido_k100": 0.0074,
+      "teto_R2": 0.9926,
+      "R2_k50": 0.8971,
+      "R2_k100": 0.9076,
+      "R2_k200": 0.9086,
+      "corr_k50_k100": 0.9953,
+      "corr_k200_k100": 0.9968,
+      "R2_residuos": NaN
+    },
+    "oiii_5007_ew_all_mean": {
+      "fracao_ruido_k100": 0.0162,
+      "teto_R2": 0.9838,
+      "R2_k50": 0.8451,
+      "R2_k100": 0.8626,
+      "R2_k200": 0.8637,
+      "corr_k50_k100": 0.9906,
+      "corr_k200_k100": 0.9937,
+      "R2_residuos": NaN
+    },
+    "hbeta_ew_all_mean": {
+      "fracao_ruido_k100": 0.0084,
+      "teto_R2": 0.9916,
+      "R2_k50": 0.8964,
+      "R2_k100": 0.9085,
+      "R2_k200": 0.9103,
+      "corr_k50_k100": 0.9948,
+      "corr_k200_k100": 0.9965,
+      "R2_residuos": NaN
+    },
+    "chol_log_nii_6584_ew": {
+      "fracao_ruido_k100": 0.3077,
+      "teto_R2": 0.6923,
+      "R2_k50": 0.3352,
+      "R2_k100": 0.3997,
+      "R2_k200": 0.4482,
+      "corr_k50_k100": 0.8609,
+      "corr_k200_k100": 0.9069,
+      "R2_residuos": 0.193
+    },
+    "chol_log_halpha_ew": {
+      "fracao_ruido_k100": 0.1767,
+      "teto_R2": 0.8233,
+      "R2_k50": 0.4725,
+      "R2_k100": 0.5373,
+      "R2_k200": 0.5796,
+      "corr_k50_k100": 0.9005,
+      "corr_k200_k100": 0.9228,
+      "R2_residuos": 0.4488
+    },
+    "chol_log_oiii_5007_ew": {
+      "fracao_ruido_k100": 0.2043,
+      "teto_R2": 0.7957,
+      "R2_k50": 0.4545,
+      "R2_k100": 0.5552,
+      "R2_k200": 0.6074,
+      "corr_k50_k100": 0.8934,
+      "corr_k200_k100": 0.9279,
+      "R2_residuos": 0.5183
+    },
+    "chol_log_hbeta_ew": {
+      "fracao_ruido_k100": 0.1202,
+      "teto_R2": 0.8798,
+      "R2_k50": 0.6054,
+      "R2_k100": 0.6461,
+      "R2_k200": 0.6726,
+      "corr_k50_k100": 0.9257,
+      "corr_k200_k100": 0.9448,
+      "R2_residuos": 0.6416
+    },
+    "chol_halpha_ew_nii_6584_ew": {
+      "fracao_ruido_k100": 0.2217,
+      "teto_R2": 0.7783,
+      "R2_k50": 0.3982,
+      "R2_k100": 0.4873,
+      "R2_k200": 0.5435,
+      "corr_k50_k100": 0.902,
+      "corr_k200_k100": 0.9337,
+      "R2_residuos": 0.0317
+    },
+    "chol_oiii_5007_ew_nii_6584_ew": {
+      "fracao_ruido_k100": 0.3146,
+      "teto_R2": 0.6854,
+      "R2_k50": 0.3375,
+      "R2_k100": 0.4376,
+      "R2_k200": 0.502,
+      "corr_k50_k100": 0.8731,
+      "corr_k200_k100": 0.9048,
+      "R2_residuos": 0.3837
+    },
+    "chol_oiii_5007_ew_halpha_ew": {
+      "fracao_ruido_k100": 0.0828,
+      "teto_R2": 0.9172,
+      "R2_k50": 0.7481,
+      "R2_k100": 0.8006,
+      "R2_k200": 0.8329,
+      "corr_k50_k100": 0.9509,
+      "corr_k200_k100": 0.9708,
+      "R2_residuos": 0.6646
+    },
+    "chol_hbeta_ew_nii_6584_ew": {
+      "fracao_ruido_k100": 0.2465,
+      "teto_R2": 0.7535,
+      "R2_k50": 0.3867,
+      "R2_k100": 0.4928,
+      "R2_k200": 0.567,
+      "corr_k50_k100": 0.8959,
+      "corr_k200_k100": 0.9241,
+      "R2_residuos": 0.0775
+    },
+    "chol_hbeta_ew_halpha_ew": {
+      "fracao_ruido_k100": 0.1854,
+      "teto_R2": 0.8146,
+      "R2_k50": 0.4432,
+      "R2_k100": 0.5168,
+      "R2_k200": 0.5711,
+      "corr_k50_k100": 0.9057,
+      "corr_k200_k100": 0.9312,
+      "R2_residuos": 0.4129
+    },
+    "chol_hbeta_ew_oiii_5007_ew": {
+      "fracao_ruido_k100": 0.567,
+      "teto_R2": 0.433,
+      "R2_k50": 0.0693,
+      "R2_k100": 0.183,
+      "R2_k200": 0.1909,
+      "corr_k50_k100": 0.7008,
+      "corr_k200_k100": 0.7595,
+      "R2_residuos": 0.1052
+    }
+  }
+}

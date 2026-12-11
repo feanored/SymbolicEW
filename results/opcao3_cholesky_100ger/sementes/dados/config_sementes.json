@@ -1,0 +1,26 @@
+{
+  "operon": {
+    "population_size": 2000,
+    "generations": 100,
+    "max_evaluations": 1000000000,
+    "allowed_symbols": "add,sub,mul,aq,constant,variable,pow,exp,tanh",
+    "max_length": 25,
+    "max_depth": 100,
+    "optimizer_iterations": 1000,
+    "model_selection_criterion": "bayesian_information_criterion",
+    "objectives": [
+      "r2",
+      "length"
+    ],
+    "n_threads": 4
+  },
+  "sementes_novas": [
+    1637,
+    8334,
+    7910,
+    3576
+  ],
+  "semente_artigo": 4321,
+  "treino": "results/opcao3_cholesky_100ger/dados/train_lhc_hoje.parquet (o mesmo LHS do artigo)",
+  "obs": "só o random_state muda; n_threads = 4 com 3 treinos em paralelo"
+}

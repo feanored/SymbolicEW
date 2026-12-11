@@ -1413,19 +1413,22 @@ class PlotsMetricas(object):
         plt.show()
 
     def histogram_v(
-        self, dados, title, ax, bins=100, density=True, lim=None, cor=None, lbl="", alpha=0.5
+        self, dados, title, ax, bins=100, density=True, lim=None, cor=None, lbl="", alpha=0.5,
+        xlabel="Value", histtype="bar",
     ):
-        ax.set_xlabel("Value", fontsize="x-large")
+        ax.set_xlabel(xlabel, fontsize="x-large")
         ax.set_ylabel("Density", fontsize="x-large")
         if lim is not None:
             ax.set_xlim(lim)
+        extra = dict(linewidth=2, alpha=1.0) if histtype == "step" else dict(alpha=alpha)
         ax.hist(
             dados.astype("float"),
             bins=bins,
             density=density,
             color=cor,
             label=lbl,
-            alpha=alpha,
+            histtype=histtype,
+            **extra,
         )
         ax.set_title(title, fontsize="xx-large")
         ax.legend(fontsize="x-large")

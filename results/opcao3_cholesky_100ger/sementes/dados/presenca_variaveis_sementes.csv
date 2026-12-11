@@ -1,0 +1,15 @@
+estimador,X1,X2,X3,X4,X5,X6
+chol_halpha_ew_nii_6584_ew,5,5,5,0,5,5
+chol_hbeta_ew_halpha_ew,5,5,5,0,5,5
+chol_hbeta_ew_nii_6584_ew,5,5,5,0,5,5
+chol_hbeta_ew_oiii_5007_ew,2,5,4,5,5,5
+chol_log_halpha_ew,5,5,5,0,5,5
+chol_log_hbeta_ew,5,5,5,5,5,3
+chol_log_nii_6584_ew,5,5,5,0,5,5
+chol_log_oiii_5007_ew,5,5,5,5,5,0
+chol_oiii_5007_ew_halpha_ew,5,5,5,5,5,0
+chol_oiii_5007_ew_nii_6584_ew,5,5,5,0,5,0
+halpha_ew_all_mean,5,5,5,5,5,5
+hbeta_ew_all_mean,5,5,5,5,5,1
+nii_6584_ew_all_mean,5,5,5,5,5,5
+oiii_5007_ew_all_mean,5,5,5,5,5,3

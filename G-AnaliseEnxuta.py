@@ -235,13 +235,18 @@ def main(pasta):
     am.to_csv(dat("amostras_realizacao_mediana.csv"), index=False)
     sx, sy = s[:, 0] - s[:, 1], s[:, 2] - s[:, 3]
     ksm = dict(D=float(R.loc[R.realizacao == rmed, "completo_KS2D"].iloc[0]))
-    p.plot_kde_diff_bpt(vx, vy, sx, sy, label1="Validation Set", label2="Normal4D Samples",
+    # rótulos padronizados pedidos pelo revisor (R2-Q8.6): "validation set" e "generated samples"
+    p.plot_kde_diff_bpt(vx, vy, sx, sy, label1="Validation set", label2="Generated samples",
                         titulo="KDE density difference in the BPT diagram (median realization)", ks=ksm)
     # (títulos de figuras sempre em inglês e sem nome de opção; a opção fica só no nome da pasta)
     plt.savefig(out("fig_bpt_kde_diff_mediana.png"), bbox_inches="tight", dpi=150); plt.close("all")
 
     # 4b) densidades marginais (realização mediana): KS 1D sem binagem e χ² de duas amostras,
     #     bins cobrindo o intervalo conjunto (nenhuma cauda descartada)
+    #     (R2-Q4.4: eixo em log10(EW/Å) e validação como contorno "step")
+    nomes = {T.nii.value: r"[NII]$\lambda$6584", T.ha.value: r"H$\alpha$",
+             T.oiii.value: r"[OIII]$\lambda$5007", T.hb.value: r"H$\beta$"}
+    xlab = r"$\log_{10}(\mathrm{EW}/\mathrm{\AA})$"
     fig, axs = plt.subplots(2, 2, figsize=(16, 12))
     for i, l in enumerate(L):
         o, gm = V4[:, i], s[:, i]
@@ -249,15 +254,23 @@ def main(pasta):
         ks = ks_2samp(o, gm).statistic
         c2, nb, dof, _ = chi2_duas_amostras(o, gm, cfg["marg_bins"])
         ax = axs[i // 2][i % 2]
-        p.histogram_v(pd.Series(o), "", ax, bins=edges, cor="darkblue", lbl="Validation Set")
-        p.histogram_v(pd.Series(gm), r"%s, $D_{KS}$ = %.4f, $\chi^2/\nu$ = %.2f" % (p.unidades[l], ks, c2 / dof),
-                      ax, bins=edges, cor="red", lbl="Normal4D Samples")
+        p.histogram_v(pd.Series(gm), "", ax, bins=edges, cor="red", lbl="Generated samples", xlabel=xlab)
+        p.histogram_v(pd.Series(o), r"%s: $D_{KS}$ = %.4f, $\chi^2/\nu$ = %.2f" % (nomes.get(l, l), ks, c2 / dof),
+                      ax, bins=edges, cor="darkblue", lbl="Validation set", xlabel=xlab, histtype="step")
+        moda = edges[np.argmax(np.histogram(o, bins=edges)[0])]          # legenda do lado oposto ao pico
+        lado = "upper right" if moda < (edges[0] + edges[-1]) / 2 else "upper left"
+        ax.legend(fontsize="large", loc=lado, frameon=False)
+        ax.set_ylim(top=ax.get_ylim()[1] * 1.12)   # folga para a legenda não tocar o pico
     plt.tight_layout()
     plt.savefig(out("fig_marginais_mediana.png"), bbox_inches="tight", dpi=150); plt.close("all")
 
     # 4c) BPT das amostras coloridas por log Z_mass (aZmass), realização mediana
     p.show_bpt(am.assign(**{T.nii_ha.value: sx, T.oiii_hb.value: sy}), "aZmass",
-               title="Operon Estimators + Normal4D Samples")
+               title="generated samples (Operon estimators)")
+    plt.gcf().axes[-1].set_ylabel(r"$\log Z_{\mathrm{mass}}$", rotation=90, labelpad=2)  # barra de cores
+    for txt in plt.gcf().axes[0].get_legend().get_texts():
+        if txt.get_text() == "Sampled Set":
+            txt.set_text("Generated samples")
     plt.savefig(out("fig_bpt_cores_azmass_mediana.png"), bbox_inches="tight", dpi=150); plt.close("all")
 
     # 5) figura modelo vs nulo

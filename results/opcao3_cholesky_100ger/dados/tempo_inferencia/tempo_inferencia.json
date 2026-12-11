@@ -1,0 +1,23 @@
+{
+  "N": 1000000,
+  "repeticoes": 5,
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "python": "3.14.10",
+  "eq_numpy_s": 1.1539753000006385,
+  "eq_numpy_min_s": 1.1513475000001563,
+  "eq_operon_s": 0.9852582999992592,
+  "eq_operon_min_s": 0.9780928000000131,
+  "sorteio_s": 0.19869790000029752,
+  "sorteio_min_s": 0.19683380000060424,
+  "dif_max_numpy_operon": 3.465791453827194e-06,
+  "rf_1thread_s": 82.55569529999957,
+  "rf_12threads_s": 15.192845399999896,
+  "total_numpy_s": 1.352673200000936,
+  "total_operon_s": 1.1839561999995567,
+  "us_por_galaxia_numpy": 1.352673200000936,
+  "us_por_galaxia_operon": 1.1839561999995567,
+  "us_por_galaxia_rf_1": 82.55569529999957,
+  "us_por_galaxia_rf_12": 15.192845399999896,
+  "tamanho_rf_MB": 480.273212,
+  "tamanho_pickles_operon_kB": 30.359
+}

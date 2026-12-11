@@ -1,0 +1,30 @@
+{
+  "title": "SymbolicEW: symbolic regression of galaxy emission-line equivalent widths with multivariate normal modeling",
+  "upload_type": "software",
+  "description": "<p>Code, trained models and results accompanying the article <em>Symbolic regression of galaxy emission-line equivalent widths with multivariate normal modeling</em> (Massino &amp; Sodré Jr., submitted to Astronomy and Computing).</p><p>The framework uses the Operon symbolic-regression engine to obtain closed-form expressions for the conditional distribution of the equivalent widths of [NII]6584, [OIII]5007, H-alpha and H-beta, given six STARLIGHT stellar-population parameters (flux- and mass-weighted ages and metallicities, stellar mass and dust extinction) of about 125,000 low-redshift SDSS/GALEX galaxies. The distribution is modeled as a multivariate normal whose mean vector and Cholesky factor of the covariance matrix are symbolic functions of the inputs, trained on local moments computed in the cells of a Latin Hypercube Sample of the parameter space.</p><p>The archive contains the training and analysis scripts, the 14 trained estimators (pickles), the simplified equations and their constants, and the data behind every figure and table of the article (Monte Carlo realizations, split-half reference, correlations, ablations, evolutionary-seed sensitivity, calibration and inference timing).</p>",
+  "creators": [
+    {
+      "name": "Massino, Eduardo Galvani",
+      "affiliation": "Instituto de Astronomia, Geofísica e Ciências Atmosféricas, Universidade de São Paulo",
+      "orcid": "0000-0002-7906-911X"
+    },
+    {
+      "name": "Sodré Jr., Laerte",
+      "affiliation": "Instituto de Astronomia, Geofísica e Ciências Atmosféricas, Universidade de São Paulo",
+      "orcid": "0000-0002-3876-268X"
+    }
+  ],
+  "keywords": [
+    "galaxies",
+    "optical emission lines",
+    "equivalent width",
+    "stellar populations",
+    "symbolic regression",
+    "machine learning",
+    "diagnostic diagrams",
+    "Operon"
+  ],
+  "license": "GPL-3.0-or-later",
+  "access_right": "open",
+  "language": "eng"
+}

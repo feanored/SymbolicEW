@@ -1,0 +1,15 @@
+estimador,rotulo,complexidade_operon,nos_antes,nos_depois,constantes_antes,constantes_depois,metodo,max_abs_dif,max_dif_rel_dp,max_dif_float32_rel_dp,constantes_distintas_ck,nan_validacao,constantes_grandes,tanh_saturadas
+nii_6584_ew_all_mean,mu [NII],48,72,54,14,14,factor_terms,4.440892098500626e-16,1.891420895545412e-15,5.787600721978174e-06,14,0,0,0
+halpha_ew_all_mean,mu Halpha,53,87,71,15,15,simplify,0.0,0.0,7.973161585065488e-06,15,0,0,0
+oiii_5007_ew_all_mean,mu [OIII],45,65,53,14,13,factor_terms,6.661338147750939e-16,2.0581297930016526e-15,6.918812855149715e-06,13,0,0,0
+hbeta_ew_all_mean,mu Hbeta,46,72,58,14,15,auto,1.0547118733938987e-15,3.061520658999751e-15,4.66952504621408e-06,14,0,0,0
+chol_log_nii_6584_ew,log L [NII],49,73,57,14,12,simplify,0.0,0.0,8.77373732666782e-06,12,0,0,0
+chol_log_halpha_ew,log L Halpha,46,82,62,14,13,auto,0.0,0.0,5.228085716791842e-06,13,0,0,0
+chol_log_oiii_5007_ew,log L [OIII],44,72,60,14,14,factor_terms,3.552713678800501e-15,1.4203585464514534e-14,5.962872511672695e-06,14,0,0,0
+chol_log_hbeta_ew,log L Hbeta,51,77,63,15,15,auto,0.0,0.0,7.687289398030879e-06,15,0,0,0
+chol_halpha_ew_nii_6584_ew,"L Halpha,[NII]",53,73,63,15,14,factor_terms,7.771561172376096e-16,1.3074135494904105e-14,7.683341151807637e-06,14,0,0,0
+chol_oiii_5007_ew_nii_6584_ew,"L [OIII],[NII]",45,75,59,14,12,factor_terms,1.1102230246251565e-16,1.6929758199645087e-15,8.407303700142762e-06,12,0,0,0
+chol_oiii_5007_ew_halpha_ew,"L [OIII],Halpha",47,75,61,14,12,factor_terms,2.220446049250313e-16,1.538246948535089e-15,3.959167857965596e-06,12,0,0,0
+chol_hbeta_ew_nii_6584_ew,"L Hbeta,[NII]",53,77,67,15,14,factor_terms,3.3306690738754696e-16,8.66354776033584e-15,2.9710411270772885e-05,14,0,0,0
+chol_hbeta_ew_halpha_ew,"L Hbeta,Halpha",49,73,65,15,14,factor_terms,5.551115123125783e-17,1.2323348174501475e-15,4.195117172566731e-06,14,0,0,0
+chol_hbeta_ew_oiii_5007_ew,"L Hbeta,[OIII]",39,77,61,13,12,factor_terms,1.5543122344752192e-15,2.32244105769721e-13,1.741535460212539e-05,12,0,3,0

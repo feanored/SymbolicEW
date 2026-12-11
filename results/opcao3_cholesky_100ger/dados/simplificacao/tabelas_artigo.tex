@@ -1,0 +1,151 @@
+\begin{table*}[width=2\columnwidth,cols=2,pos=t]
+\caption{Simplified Operon equations for the conditional means, $Y = \mu_i(\mathbf{X})$, of $\log_{10}(\mathrm{EW}_i/\text{\AA})$, as functions of the six STARLIGHT parameters $X_{1}$--$X_{6}$ (Table~\ref{tab:features}). The constants $C_{j}$ are listed in Table~\ref{tbl:cts_means}.}
+\label{tbl:eqs_means}
+\begin{tabular*}{\tblwidth}{@{} L L@{} }
+\toprule
+Estimator & Equation \\
+\midrule
+[NII]$\lambda6584$
+ & $\displaystyle Y = C_{1} + \frac{C_{2} X_{2} + C_{3} X_{6} + C_{4} \tanh{\left(C_{5} + C_{6} X_{3} + C_{7} X_{1} + C_{8} X_{2} \right)}}{\sqrt{\left(C_{9} X_{4} + \left(C_{10} X_{5}\right)^{C_{11} + C_{12} X_{4} + C_{13} X_{3} + C_{14} X_{5}}\right)^{2} + 1}}$ \\
+\midrule
+H$\alpha$
+ & $\displaystyle Y = C_{1} + C_{2} X_{2} + C_{3} X_{4} + \frac{C_{4} \left(C_{5} X_{5} + \frac{C_{6} X_{1} + C_{7} X_{2} + C_{8} X_{5} + \frac{C_{9} + C_{10} X_{5}}{\sqrt{C_{11} X_{3}^{2} + 1}}}{\sqrt{\left(C_{12} X_{3} + C_{13} X_{6}\right)^{2} + 1}}\right)}{\sqrt{\left(C_{14} X_{1} + C_{15} X_{2}\right)^{2} + 1}}$ \\
+\midrule
+[OIII]$\lambda5007$
+ & $\displaystyle Y = C_{1} + C_{2} X_{3} + C_{3} \tanh{\left(\left(C_{4} + C_{5} X_{2} + C_{6} X_{1}\right)^{C_{7} + C_{8} X_{5}} \right)} + \frac{C_{9} + C_{10} X_{1} + \frac{C_{11} X_{1}}{\sqrt{e^{C_{12} X_{6}} + 1}}}{\sqrt{C_{13} X_{4}^{2} + 1}}$ \\
+\midrule
+H$\beta$
+ & $\displaystyle Y = C_{1} + C_{2} e^{C_{3} X_{4}} - \frac{C_{2} \left(C_{4} X_{1}^{C_{5}} + C_{6} X_{2} + C_{7} X_{5} + \frac{C_{8} + C_{9} X_{5} + C_{10} X_{1}}{\sqrt{C_{11} X_{3}^{2} + 1}}\right)}{\sqrt{\left(C_{12} X_{1}\right)^{C_{13}} + 1}} + C_{14} X_{1}$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table}[p]
+\centering \footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Constants $C_{j}$ of the equations in Table~\ref{tbl:eqs_means} (the conditional means, $Y = \mu_i(\mathbf{X})$, of $\log_{10}(\mathrm{EW}_i/\text{\AA})$).}
+\label{tbl:cts_means}
+\begin{tabular}{crrrr}
+\toprule
+$C_{j}$ & [NII]$\lambda6584$ & H$\alpha$ & [OIII]$\lambda5007$ & H$\beta$ \\
+\midrule
+$C_{1}$ & -0.001069226 & -0.0002197149 & 1.506586 & -0.0001103018 \\
+$C_{2}$ & 0.03262713 & 0.1491003 & -0.1973514 & 1.000194 \\
+$C_{3}$ & 0.09000911 & -0.1868112 & -1.007923 & -0.158674 \\
+$C_{4}$ & -1.001231 & -1.000137 & 3.625047 & 2.038919 \\
+$C_{5}$ & -6.786321 & 0.03490496 & 0.1384723 & 0.5512469 \\
+$C_{6}$ & 0.6014331 & 0.7642504 & -0.4267957 & -0.5125048 \\
+$C_{7}$ & 1.340777 & 0.519671 & -42.0252 & -0.2174227 \\
+$C_{8}$ & -0.6388764 & -1.396827 & 3.890744 & -6.46378 \\
+$C_{9}$ & 0.3806303 & -11.21424 & -2.538385 & 0.210319 \\
+$C_{10}$ & 0.1041531 & 1.343555 & 0.2387981 & 0.5506265 \\
+$C_{11}$ & 10.81894 & 1.776306 & -0.05111026 & 9.317382 \\
+$C_{12}$ & 0.9484099 & 1.906379 & -5.535691 & 0.107139 \\
+$C_{13}$ & 2.108491 & -1.021588 & 1.431288 & -44.56226 \\
+$C_{14}$ & -1.544956 & 3.256628 & -- & -0.03596824 \\
+$C_{15}$ & -- & -3.208648 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[width=2\columnwidth,cols=2,pos=t]
+\caption{Simplified Operon equations for the logarithms of the diagonal elements of the Cholesky factor, $Y = \log L_{ii}(\mathbf{X})$, as functions of the six STARLIGHT parameters $X_{1}$--$X_{6}$ (Table~\ref{tab:features}). The constants $C_{j}$ are listed in Table~\ref{tbl:cts_chol_diag}.}
+\label{tbl:eqs_chol_diag}
+\begin{tabular*}{\tblwidth}{@{} L L@{} }
+\toprule
+Estimator & Equation \\
+\midrule
+$\log L_{[\mathrm{NII}]}$
+ & $\displaystyle Y = C_{1} + C_{2} X_{1} + \frac{C_{3} X_{2}}{\sqrt{\left(C_{4} X_{3} + C_{5} X_{2} + \left(C_{6} X_{5}\right)^{C_{7} X_{6}}\right)^{2} + 1} \sqrt{\left(C_{8} X_{3} + C_{9} X_{6} + C_{10} X_{2} + C_{11} X_{1} + C_{12} X_{5}\right)^{2} + 1}}$ \\
+\midrule
+$\log L_{\mathrm{H}\alpha}$
+ & $\displaystyle Y = C_{1} + \frac{C_{2} e^{C_{3} X_{6}}}{\sqrt{C_{4} X_{3}^{2} + 1}} + \frac{C_{5} X_{5}}{\sqrt{\left(C_{6} + C_{7} X_{5} + C_{8} X_{3}\right)^{2} + 1} \sqrt{\left(C_{9} + C_{10} X_{2} + C_{11} X_{5} + C_{12} X_{3} + C_{13} X_{1}\right)^{2} + 1}}$ \\
+\midrule
+$\log L_{[\mathrm{OIII}]}$
+ & $\displaystyle Y = C_{1} + C_{2} \tanh{\left(\frac{C_{3} + C_{4} X_{1}}{\sqrt{\left(C_{5} X_{2} + C_{6} X_{3}\right)^{2} + 1}} \right)} + C_{7} X_{1} + \frac{C_{8} + C_{9} X_{1}}{\sqrt{1 + \frac{\left(C_{10} + C_{11} X_{1} + C_{12} X_{4}\right)^{2}}{\left(C_{13} X_{5}\right)^{C_{14}} + 1}}}$ \\
+\midrule
+$\log L_{\mathrm{H}\beta}$
+ & $\displaystyle Y = C_{1} + \frac{C_{2} \left(C_{3} X_{1} + C_{4} X_{2} + \frac{C_{5} + C_{6} X_{2} + C_{7} X_{3}}{\sqrt{\left(C_{8} X_{1} + C_{9} X_{5}\right)^{2} + 1}}\right)}{\sqrt{\left(C_{10} + C_{11} X_{1} + C_{12} X_{3} + C_{13} X_{6} + C_{14} X_{4} + C_{15} X_{2}\right)^{2} + 1}}$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table}[p]
+\centering \footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Constants $C_{j}$ of the equations in Table~\ref{tbl:eqs_chol_diag} (the logarithms of the diagonal elements of the Cholesky factor, $Y = \log L_{ii}(\mathbf{X})$).}
+\label{tbl:cts_chol_diag}
+\begin{tabular}{crrrr}
+\toprule
+$C_{j}$ & [NII]$\lambda6584$ & H$\alpha$ & [OIII]$\lambda5007$ & H$\beta$ \\
+\midrule
+$C_{1}$ & -3.521024 & -1.612198 & -0.01171173 & -0.02498965 \\
+$C_{2}$ & 0.3785558 & 0.9844939 & -0.9916913 & 0.991484 \\
+$C_{3}$ & -0.1744616 & -1.804044 & 12.88519 & 1.928821 \\
+$C_{4}$ & 0.6609984 & 25.08261 & -1.315681 & -2.116309 \\
+$C_{5}$ & -0.01270788 & -0.1103075 & 0.162607 & -9.9536 \\
+$C_{6}$ & 0.09385205 & 8.88073 & 1.56436 & 1.021961 \\
+$C_{7}$ & 8.49333 & -1.012256 & -0.1949215 & 1.235665 \\
+$C_{8}$ & 0.1215364 & -1.089526 & 6.441049 & 1.105637 \\
+$C_{9}$ & 0.2572419 & 8.154119 & -0.5880931 & -1.031064 \\
+$C_{10}$ & 1.20321 & 1.836303 & 10.27411 & -1.942916 \\
+$C_{11}$ & -0.9954669 & -0.3707363 & -1.083124 & 0.9038734 \\
+$C_{12}$ & -0.2480945 & -0.61956 & -1.060974 & 0.5324805 \\
+$C_{13}$ & -- & -2.478436 & 0.1063567 & -0.0996483 \\
+$C_{14}$ & -- & -- & 52.43111 & -0.1895832 \\
+$C_{15}$ & -- & -- & -- & -0.6806369 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[width=2\columnwidth,cols=2,pos=t]
+\caption{Simplified Operon equations for the off-diagonal elements of the Cholesky factor, $Y = L_{ij}(\mathbf{X})$, as functions of the six STARLIGHT parameters $X_{1}$--$X_{6}$ (Table~\ref{tab:features}). The constants $C_{j}$ are listed in Table~\ref{tbl:cts_chol_off}.}
+\label{tbl:eqs_chol_off}
+\begin{tabular*}{\tblwidth}{@{} L L@{} }
+\toprule
+Estimator & Equation \\
+\midrule
+$L_{\mathrm{H}\alpha,[\mathrm{NII}]}$
+ & $\displaystyle Y = C_{1} + C_{2} X_{3} + C_{3} X_{5} + C_{4} X_{6} + \left(C_{5} X_{1}\right)^{C_{6}} + \frac{C_{7} X_{6} + C_{8} X_{2} + C_{9} X_{5}}{\sqrt{\left(C_{10} X_{6} + C_{11} X_{2} + C_{12} X_{5} + \frac{C_{13} X_{1}}{\sqrt{C_{14} X_{3}^{2} + 1}}\right)^{2} + 1}}$ \\
+\midrule
+$L_{[\mathrm{OIII}],[\mathrm{NII}]}$
+ & $\displaystyle Y = C_{1} + C_{2} X_{5} + C_{3} X_{1} - \frac{C_{4} X_{2} + \frac{C_{5}}{\sqrt{\left(C_{6} X_{3} + C_{7} X_{2}\right)^{C_{8} X_{5}} + 1}}}{\sqrt{\left(C_{9} + C_{10} X_{5}\right)^{2} + 1} \sqrt{\left(C_{11} X_{1} + C_{12} X_{2}\right)^{2} + 1}}$ \\
+\midrule
+$L_{[\mathrm{OIII}],\mathrm{H}\alpha}$
+ & $\displaystyle Y = C_{1} + C_{2} X_{3} + \frac{C_{3} X_{4} + C_{4} X_{5}}{\sqrt{C_{5} X_{4}^{2} + 1} \sqrt{\left(C_{6} + C_{7} X_{1}\right)^{2} + 1} \sqrt{\left(C_{8} X_{3} + \left(C_{9} X_{3} + C_{10} X_{1}\right)^{C_{11} X_{5} + C_{12} X_{2}}\right)^{2} + 1}}$ \\
+\midrule
+$L_{\mathrm{H}\beta,[\mathrm{NII}]}$
+ & $\displaystyle Y = C_{1} + C_{2} X_{5} + C_{3} X_{1} + \frac{C_{4} X_{5} + C_{5} X_{3}}{\sqrt{\left(C_{6} + C_{7} X_{6} - \left(C_{8} X_{1}\right)^{C_{9} X_{3}}\right)^{2} + 1}} - \frac{C_{10} X_{5} + C_{11} X_{6}}{\sqrt{\left(C_{12} X_{5} + C_{13} X_{6} + C_{14} X_{2}\right)^{2} + 1}}$ \\
+\midrule
+$L_{\mathrm{H}\beta,\mathrm{H}\alpha}$
+ & $\displaystyle Y = C_{1} + \frac{C_{2} + C_{3} X_{6}}{\sqrt{\left(C_{4} X_{3} + \frac{C_{5}}{\sqrt{C_{6} X_{6}^{2} + 1}} + \frac{C_{7} X_{2} + C_{8} X_{1} + C_{9} X_{3}}{\sqrt{\left(C_{10} + C_{11} X_{5} + C_{12} X_{3} + C_{13} X_{1} + C_{14} X_{2}\right)^{2} + 1}}\right)^{2} + 1}}$ \\
+\midrule
+$L_{\mathrm{H}\beta,[\mathrm{OIII}]}$
+ & $\displaystyle Y = C_{1} + \frac{\left(C_{2} X_{2}\right)^{C_{3}}}{\sqrt{C_{4} X_{6}^{2} + 1} \sqrt{\left(C_{5} + C_{6} X_{4}\right)^{2} + 1}} + \frac{C_{7} + C_{8} X_{4}}{\sqrt{1 + \frac{\left(C_{9} + C_{10} X_{2} + C_{11} X_{5}\right)^{2}}{C_{12} X_{6}^{2} + 1}}}$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[p]
+\centering \small
+\caption{Constants $C_{j}$ of the equations in Table~\ref{tbl:eqs_chol_off} (the off-diagonal elements of the Cholesky factor, $Y = L_{ij}(\mathbf{X})$).}
+\label{tbl:cts_chol_off}
+\begin{tabular}{crrrrrr}
+\toprule
+$C_{j}$ & H$\alpha$$\,\times\,$[NII] & [OIII]$\,\times\,$[NII] & [OIII]$\,\times\,$H$\alpha$ & H$\beta$$\,\times\,$[NII] & H$\beta$$\,\times\,$H$\alpha$ & H$\beta$$\,\times\,$[OIII] \\
+\midrule
+$C_{1}$ & 0.00020508475 & -0.1002724 & 0.4591916 & 0.000052782656 & 0.000079152494 & 0.00029537076 \\
+$C_{2}$ & 0.089900026 & 0.061917192 & 0.058038052 & 0.088544952 & 0.23761773 & 0.11961591 \\
+$C_{3}$ & 0.094260563 & -0.020341045 & 0.079655374 & -0.030390213 & 0.014116127 & -20.218884 \\
+$C_{4}$ & -0.23314208 & 0.011995139 & -0.079091052 & 0.013574971 & 0.67765528 & 672.75846 \\
+$C_{5}$ & 0.093369922 & 0.10378302 & 0.96086576 & -0.11206466 & -0.88471925 & 22.145197 \\
+$C_{6}$ & 29.302975 & 0.045084488 & -15.914921 & 1.6894879 & 30.105819 & 139.1142 \\
+$C_{7}$ & 0.18036547 & 0.10429508 & 1.6519886 & -4.6185822 & 0.523597 & 1.0932141 \\
+$C_{8}$ & 0.036591676 & 21.339428 & -0.52759928 & 0.10042783 & -0.34568477 & 0.31908702 \\
+$C_{9}$ & -0.11025468 & -12.347309 & 0.099776268 & 60.368435 & -2.3282826 & 1082.2557 \\
+$C_{10}$ & 0.74166989 & 1.3287059 & 0.1077577 & 0.047229418 & -8.5069237 & -89.286186 \\
+$C_{11}$ & 0.37619016 & 1.313339 & 11.644444 & 0.037986587 & 0.79254824 & -14.102811 \\
+$C_{12}$ & -0.19733207 & -1.2129769 & -11.566191 & 0.55107814 & 1.0871745 & 0.48069763 \\
+$C_{13}$ & -0.23651417 & -- & -- & -0.43070638 & 1.187951 & -- \\
+$C_{14}$ & 0.51287106 & -- & -- & -0.55121398 & -0.96701151 & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
